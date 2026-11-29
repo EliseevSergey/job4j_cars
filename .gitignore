@@ -40,3 +40,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Project uploads & temp files ###
+uploads/
+test.log
+testdb.mv.db
+testdb.trace.db

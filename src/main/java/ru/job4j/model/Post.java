@@ -1,7 +1,7 @@
 package ru.job4j.model;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.*;
+
 import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -11,6 +11,8 @@ import java.util.List;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
 @Table(name = "auto_post")
+@AllArgsConstructor
+@NoArgsConstructor
 
 public class Post {
     @Id
@@ -23,10 +25,12 @@ public class Post {
     @JoinColumn(name = "auto_user_id", nullable = false)
     private User user;
 
+    @ToString.Exclude
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "post_id")
     private List<PriceHistory> priceHistories = new ArrayList<>();
 
+    @ToString.Exclude
     @ManyToMany
     @JoinTable(
             name = "participates",
@@ -39,4 +43,5 @@ public class Post {
     @JoinColumn(name = "car_id", nullable = false, unique = true)
     private Car car;
     private String photo;
+    private boolean sold;
 }
