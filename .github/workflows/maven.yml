@@ -37,3 +37,5 @@ jobs:
     - name: Update dependency graph
       if: github.event_name == 'push' # Только для push, т.к. PR из форков не имеет прав на запись
       uses: advanced-security/maven-dependency-submission-action@v6
+      with:
+       ignore-maven-wrapper: true
